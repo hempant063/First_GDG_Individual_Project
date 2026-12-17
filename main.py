@@ -1,10 +1,17 @@
+#Importing the modules
+
 import matplotlib.pyplot as plt
 import streamlit as st
 import pandas as pd
 
+
+#Setting up the dataset and website
 st.title("Time Series Analysis")
 df=pd.read_csv("Data/sensor_data.csv")
 st.write(df.head(5))
+
+
+#Plotting the sensor vs time graph
 fig,ax=plt.subplots()
 ax.plot(
    df['timestamp_seconds'].head(400),
@@ -53,3 +60,17 @@ st.pyplot(fig)
 st.pyplot(fig2)
 st.pyplot(fig3)
 st.pyplot(fig4)
+
+
+#Describing the pattern in data using statistical tools
+sensor_columns=[
+    'wheel_speed_m_s',
+    'imu_acceleration_m_s2',
+    'motor_temperature_C',
+    'battery_voltage_V'
+]
+stats=df[sensor_columns].describe()
+st.subheader("Sensor data relationships")
+st.write(stats)
+
+#about to find moving average and rolling std
