@@ -11,55 +11,6 @@ df=pd.read_csv("Data/sensor_data.csv")
 st.write(df.head(5))
 
 
-#Plotting the sensor vs time graph
-fig,ax=plt.subplots()
-ax.plot(
-   df['timestamp_seconds'].head(400),
-    df['wheel_speed_m_s'].head(400),
-    'r-',
-    label='Wheel_Encoder'
-) 
-ax.set_title("Wheel Encoder time series")
-ax.set_xlabel("Time")
-ax.set_ylabel("Wheel Encoder readings")
-ax.legend()
-fig2,ax2=plt.subplots()
-ax2.plot(
-   df['timestamp_seconds'].head(400),
-    df['imu_acceleration_m_s2'].head(400),
-    'b-',
-    label='IMU'
-) 
-ax2.set_title("IMU time series")
-ax2.set_xlabel("Time")
-ax2.set_ylabel("IMU readings")
-ax2.legend()
-fig3,ax3=plt.subplots()
-ax3.plot(
-   df['timestamp_seconds'].head(400),
-    df['motor_temperature_C'].head(400),
-    'g-',
-    label='Motor_Temperature'
-) 
-ax3.set_title("Motor Temperature time series")
-ax3.set_xlabel("Time")
-ax3.set_ylabel("Motor Temperature readings")
-ax3.legend()
-fig4,ax4=plt.subplots()
-ax4.plot(
-   df['timestamp_seconds'].head(400),
-    df['battery_voltage_V'].head(400),
-    'y-',
-    label='Battery_Voltage'
-) 
-ax4.set_title("Battery Voltage time series")
-ax4.set_xlabel("Time")
-ax4.set_ylabel("Battery Voltage readings")
-ax4.legend()
-st.pyplot(fig)
-st.pyplot(fig2)
-st.pyplot(fig3)
-st.pyplot(fig4)
 
 
 #Describing the pattern in data using statistical tools
@@ -74,3 +25,82 @@ st.subheader("Sensor data relationships")
 st.write(stats)
 
 #about to find moving average and rolling std
+for col in sensor_columns:
+    df[f"{col}_rolling_average"]=(
+        df[col].rolling(window=20).mean()
+    )
+
+#Plotting the sensor vs time graph
+fig,ax=plt.subplots()
+ax.plot(
+   df['timestamp_seconds'].head(400),
+    df['wheel_speed_m_s'].head(400),
+    'r-',
+    label='Wheel_Encoder'
+) 
+ax.plot(
+    df['timestamp_seconds'].head(400),
+    df['wheel_speed_m_s_rolling_average'].head(400),
+    'rx',
+    label='Rolling Average'
+)
+ax.set_title("Wheel Encoder time series")
+ax.set_xlabel("Time")
+ax.set_ylabel("Wheel Encoder readings")
+ax.legend()
+fig2,ax2=plt.subplots()
+ax2.plot(
+   df['timestamp_seconds'].head(400),
+    df['imu_acceleration_m_s2'].head(400),
+    'b-',
+    label='IMU'
+) 
+ax2.plot(
+    df['timestamp_seconds'].head(400),
+    df['imu_acceleration_m_s2_rolling_average'].head(400),
+    'rx',
+    label='Rolling Average'
+)
+ax2.set_title("IMU time series")
+ax2.set_xlabel("Time")
+ax2.set_ylabel("IMU readings")
+ax2.legend()
+fig3,ax3=plt.subplots()
+ax3.plot(
+   df['timestamp_seconds'].head(400),
+    df['motor_temperature_C'].head(400),
+    'g-',
+    label='Motor_Temperature'
+) 
+ax3.plot(
+    df['timestamp_seconds'].head(400),
+    df['motor_temperature_C_rolling_average'].head(400),
+    'rx',
+    label='Rolling Average'
+)
+ax3.set_title("Motor Temperature time series")
+ax3.set_xlabel("Time")
+ax3.set_ylabel("Motor Temperature readings")
+ax3.legend()
+fig4,ax4=plt.subplots()
+ax4.plot(
+   df['timestamp_seconds'].head(400),
+    df['battery_voltage_V'].head(400),
+    'y-',
+    label='Battery_Voltage'
+) 
+ax4.plot(
+    df['timestamp_seconds'].head(400),
+    df['battery_voltage_V_rolling_average'].head(400),
+    'rx',
+    label='Rolling Average'
+)
+ax4.set_title("Battery Voltage time series")
+ax4.set_xlabel("Time")
+ax4.set_ylabel("Battery Voltage readings")
+ax4.legend()
+st.pyplot(fig)
+st.pyplot(fig2)
+st.pyplot(fig3)
+st.pyplot(fig4)
+
