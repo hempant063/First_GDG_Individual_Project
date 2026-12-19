@@ -14,3 +14,6 @@
 ### Day 3: Being honest, On the third day I understand the topic I am working on, till now, it was just a problem statement that I could have told chatgpt to create a streamlit website and learned some theory about it. But now, after writing the code myself and reading the problem statement repeatedly, I can visualize this problem.
 
 1. I am learning about statistical tools to read the data for the unusual pattern and trying to implement those in my website in graphs
+
+
+### Coming back after a day's break: So, now I understand that we need the statistical tools to find some changes in the data over time and to find the relation between two or more sensors' data to be able to find faults in one sensor's data. Also, I also understand that faults are different from some fluctuations, I need to be able to distinguish the noise and actual faults in the sensors' data. Now my next topic is Anomaly detection.

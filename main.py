@@ -24,26 +24,38 @@ stats=df[sensor_columns].describe()
 st.subheader("Sensor data relationships")
 st.write(stats)
 
-#about to find moving average and rolling std
+#finding rolling average
 for col in sensor_columns:
     df[f"{col}_rolling_average"]=(
         df[col].rolling(window=20).mean()
     )
+
+#finding rolling standard deviation
+for col in sensor_columns:
+    df[f"{col}_rolling_deviation"]=(
+        df[col].rolling(window=20).std()
+    )
+
+#finding correlation between the sensor data
+correlation=df[sensor_columns].corr()
+st.write(correlation)
 
 #Plotting the sensor vs time graph
 fig,ax=plt.subplots()
 ax.plot(
    df['timestamp_seconds'].head(400),
     df['wheel_speed_m_s'].head(400),
-    'r-',
+    color='#F4A6A6',
+    linestyle='-',
     label='Wheel_Encoder'
 ) 
 ax.plot(
     df['timestamp_seconds'].head(400),
     df['wheel_speed_m_s_rolling_average'].head(400),
-    'rx',
+    'r--',
     label='Rolling Average'
 )
+
 ax.set_title("Wheel Encoder time series")
 ax.set_xlabel("Time")
 ax.set_ylabel("Wheel Encoder readings")
@@ -52,55 +64,70 @@ fig2,ax2=plt.subplots()
 ax2.plot(
    df['timestamp_seconds'].head(400),
     df['imu_acceleration_m_s2'].head(400),
-    'b-',
+    color='#A6C8F4',
+    linestyle='-',
     label='IMU'
 ) 
 ax2.plot(
     df['timestamp_seconds'].head(400),
     df['imu_acceleration_m_s2_rolling_average'].head(400),
-    'rx',
+    'b--',
     label='Rolling Average'
 )
+
 ax2.set_title("IMU time series")
 ax2.set_xlabel("Time")
 ax2.set_ylabel("IMU readings")
 ax2.legend()
 fig3,ax3=plt.subplots()
 ax3.plot(
-   df['timestamp_seconds'].head(400),
+    df['timestamp_seconds'].head(400),
     df['motor_temperature_C'].head(400),
-    'g-',
+    color='#A6E4B8',
+    linestyle='-',
     label='Motor_Temperature'
 ) 
 ax3.plot(
     df['timestamp_seconds'].head(400),
     df['motor_temperature_C_rolling_average'].head(400),
-    'rx',
+    'g--',
     label='Rolling Average'
 )
+
 ax3.set_title("Motor Temperature time series")
 ax3.set_xlabel("Time")
 ax3.set_ylabel("Motor Temperature readings")
 ax3.legend()
 fig4,ax4=plt.subplots()
 ax4.plot(
-   df['timestamp_seconds'].head(400),
+    df['timestamp_seconds'].head(400),
     df['battery_voltage_V'].head(400),
-    'y-',
+    color='#F7E69C',
+    linestyle='-',
     label='Battery_Voltage'
 ) 
 ax4.plot(
     df['timestamp_seconds'].head(400),
     df['battery_voltage_V_rolling_average'].head(400),
-    'rx',
+    'y--',
     label='Rolling Average'
 )
+
 ax4.set_title("Battery Voltage time series")
 ax4.set_xlabel("Time")
 ax4.set_ylabel("Battery Voltage readings")
 ax4.legend()
+
+#Heatmap of correlation
+fig5,ax5=plt.subplots()
+ax5.imshow(correlation)
+
+
 st.pyplot(fig)
 st.pyplot(fig2)
 st.pyplot(fig3)
 st.pyplot(fig4)
+st.pyplot(fig5)
 
+
+#next, I need to study about anomany detection, and continue reading the chat from chatgpt
