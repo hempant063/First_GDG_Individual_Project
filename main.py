@@ -58,17 +58,19 @@ df.loc[250:252,
 for col in sensor_columns:
     df[f'{col}_Zscore']= zscore(df[col])
 
-faulty_dataset=df[df[f'{col}_Zscore']>2]
-
+faulty_dataset=pd.DataFrame()
 for col in sensor_columns:
-    faulty_dataset[f'{col}_anamolies']=df[f'{col}_Zscore']>6
+    faulty_dataset=df[df[f'{col}_Zscore']>1.9]
+
+# for col in sensor_columns:
+#     faulty_dataset[f'{col}_anamolies']=df[f'{col}_Zscore']>6
 
 
 st.write(df)
 #Plotting the sensor vs time graph
 fig,ax=plt.subplots()
 ax.plot(
-   df['timestamp_seconds'].head(400),
+    df['timestamp_seconds'].head(400),
     df['wheel_speed_m_s'].head(400),
     color='#F4A6A6',
     linestyle='-',
@@ -82,10 +84,10 @@ ax.plot(
 )
 
 ax.scatter(
-    faulty_dataset['timestamp_seconds'],
-    faulty_dataset['wheel_speed_m_s_anamolies'],
-    color='b',
-    label='Outliers'
+    faulty_dataset['timestamp_seconds'].head(400),
+    faulty_dataset['wheel_speed_m_s'].head(400),
+    color='r',
+    label='Zscore Outliers'
 )
 
 ax.set_title("Wheel Encoder time series")
@@ -106,6 +108,12 @@ ax2.plot(
     'b--',
     label='Rolling Average'
 )
+ax2.scatter(
+    faulty_dataset['timestamp_seconds'].head(400),
+    faulty_dataset['imu_acceleration_m_s2'].head(400),
+    color='b',
+    label='Zscore Outliers'
+)
 
 ax2.set_title("IMU time series")
 ax2.set_xlabel("Time")
@@ -125,6 +133,12 @@ ax3.plot(
     'g--',
     label='Rolling Average'
 )
+ax3.scatter(
+    faulty_dataset['timestamp_seconds'].head(400),
+    faulty_dataset['motor_temperature_C'].head(400),
+    color='g',
+    label='Zscore Outliers'
+)
 
 ax3.set_title("Motor Temperature time series")
 ax3.set_xlabel("Time")
@@ -143,6 +157,12 @@ ax4.plot(
     df['battery_voltage_V_rolling_average'].head(400),
     'y--',
     label='Rolling Average'
+)
+ax4.scatter(
+    faulty_dataset['timestamp_seconds'].head(400),
+    faulty_dataset['battery_voltage_V'].head(400),
+    color='y',
+    label='Zscore Outliers'
 )
 
 ax4.set_title("Battery Voltage time series")
