@@ -3,7 +3,7 @@
 import matplotlib.pyplot as plt
 import streamlit as st
 import pandas as pd
-
+from scipy.stats import zscore
 
 #Setting up the dataset and website
 st.title("Time Series Analysis")
@@ -36,10 +36,35 @@ for col in sensor_columns:
         df[col].rolling(window=20).std()
     )
 
-#finding correlation between the sensor data
-correlation=df[sensor_columns].corr()
-st.write(correlation)
 
+
+#anomany detection
+
+#making a dataset with some outliers
+df.loc[250:252,
+    'wheel_speed_m_s',
+]=1
+df.loc[250:252,
+    'imu_acceleration_m_s2',
+]=2
+df.loc[250:252,
+    'motor_temperature_C',
+]=35
+df.loc[250:252,
+    'battery_voltage_V'
+]=12.56
+
+#finding the outlier using z_score
+for col in sensor_columns:
+    df[f'{col}_Zscore']= zscore(df[col])
+
+faulty_dataset=df[df[f'{col}_Zscore']>2]
+
+for col in sensor_columns:
+    faulty_dataset[f'{col}_anamolies']=df[f'{col}_Zscore']>6
+
+
+st.write(df)
 #Plotting the sensor vs time graph
 fig,ax=plt.subplots()
 ax.plot(
@@ -54,6 +79,13 @@ ax.plot(
     df['wheel_speed_m_s_rolling_average'].head(400),
     'r--',
     label='Rolling Average'
+)
+
+ax.scatter(
+    faulty_dataset['timestamp_seconds'],
+    faulty_dataset['wheel_speed_m_s_anamolies'],
+    color='b',
+    label='Outliers'
 )
 
 ax.set_title("Wheel Encoder time series")
@@ -118,16 +150,20 @@ ax4.set_xlabel("Time")
 ax4.set_ylabel("Battery Voltage readings")
 ax4.legend()
 
-#Heatmap of correlation
-fig5,ax5=plt.subplots()
-ax5.imshow(correlation)
 
-
+st.subheader("Smoothing of the reading values")
 st.pyplot(fig)
 st.pyplot(fig2)
 st.pyplot(fig3)
 st.pyplot(fig4)
+
+st.subheader("Correlation between sensors")
+#finding correlation between the sensor data
+correlation=df[sensor_columns].corr()
+st.write(correlation)
+
+#Heatmap of correlation
+fig5,ax5=plt.subplots()
+ax5.imshow(correlation)
+
 st.pyplot(fig5)
-
-
-#next, I need to study about anomany detection, and continue reading the chat from chatgpt
