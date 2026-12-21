@@ -62,6 +62,18 @@ faulty_dataset=pd.DataFrame()
 for col in sensor_columns:
     faulty_dataset=df[df[f'{col}_Zscore']>1.9]
 
+#finding the outlier using InterQuartile Range
+for col in sensor_columns:
+    Q1(col)=
+    # faulty_dataset[f'Q1_{col}']=
+
+for col in sensor_columns:
+    df[f'{col}_IQR']= zscore(df[col])
+
+for col in sensor_columns:
+    faulty_dataset=df[df[f'{col}_Zscore']>1.9]
+
+
 # for col in sensor_columns:
 #     faulty_dataset[f'{col}_anamolies']=df[f'{col}_Zscore']>6
 
@@ -187,3 +199,10 @@ fig5,ax5=plt.subplots()
 ax5.imshow(correlation)
 
 st.pyplot(fig5)
+
+#I am going to detect outliers using interquartile range method
+#as the Zscore shifts towards the outliers because of the average
+#after that I will try to detect if the outliers are actually faults or
+#just a physical event by comparing the readings of multiple sensors
+#with the help of correlation
+

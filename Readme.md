@@ -1,4 +1,4 @@
-**Updates on the project**
+**Updates on the project, (Using a md file for the first time)**
 
 * I will try not to use AI generated code for this whole project, even if I won't be able to make this an ideal project, I will make sure whatever I code here, is coded by me.
 
