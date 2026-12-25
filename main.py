@@ -62,21 +62,6 @@ faulty_dataset=pd.DataFrame()
 for col in sensor_columns:
     faulty_dataset=df[df[f'{col}_Zscore']>1.9]
 
-#finding the outlier using InterQuartile Range
-for col in sensor_columns:
-    Q1(col)=
-    # faulty_dataset[f'Q1_{col}']=
-
-for col in sensor_columns:
-    df[f'{col}_IQR']= zscore(df[col])
-
-for col in sensor_columns:
-    faulty_dataset=df[df[f'{col}_Zscore']>1.9]
-
-
-# for col in sensor_columns:
-#     faulty_dataset[f'{col}_anamolies']=df[f'{col}_Zscore']>6
-
 
 st.write(df)
 #Plotting the sensor vs time graph
@@ -105,7 +90,6 @@ ax.scatter(
 ax.set_title("Wheel Encoder time series")
 ax.set_xlabel("Time")
 ax.set_ylabel("Wheel Encoder readings")
-ax.legend()
 fig2,ax2=plt.subplots()
 ax2.plot(
    df['timestamp_seconds'].head(400),
@@ -182,6 +166,24 @@ ax4.set_xlabel("Time")
 ax4.set_ylabel("Battery Voltage readings")
 ax4.legend()
 
+#finding the outlier using InterQuartile Range
+IQR=pd.DataFrame()
+for col in sensor_columns:
+    if (col=='wheel_speed_m_s'):
+        q3=df[col].quantile(0.75)
+        q1=df[col].quantile(0.25)
+        iqr=q3-q1
+        l=q1-0.01*iqr
+        u=q3-0.01*iqr
+        IQR=faulty_dataset[(faulty_dataset[col]<u) | (faulty_dataset[col]>l)]
+
+        ax.scatter(
+            IQR['timestamp_seconds'].head(400),
+            IQR[f'{col}'].head(400),
+            color='b',
+            label='IQR Outliers'
+        )
+ax.legend()
 
 st.subheader("Smoothing of the reading values")
 st.pyplot(fig)

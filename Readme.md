@@ -17,3 +17,11 @@
 
 
 ### Coming back after a day's break: So, now I understand that we need some statistical tools to find the changes in the data over time. Also, to find the relation between two or more sensors' data, to be able to find faults in one sensor's data. Along with that, I also understand that faults are different from fluctuations, I need to be able to distinguish the noise and actual faults in the sensors' data. My next topic is Anomaly detection.
+
+
+### Using IQR to find the outliers
+### after trying zscore, I feel like the averaging of outliers in data in zscore is a big problem as small errors can hide behind normal data in this approach, so I am going to use IQR to detect the outliers and after that I will need to declare it as outlier or a fault using the correlations between them, and that will end my this project as I have my internal exams to worry about.
+
+### Seems like I need to learn about something called cusum as normal iqr or rolling iqr, both have problems to detect gradual drift, also zscore has the same problem
+
+and I can then think about classifying outliers as faults and physical events
