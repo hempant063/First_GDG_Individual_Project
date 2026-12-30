@@ -90,6 +90,8 @@ ax.scatter(
 ax.set_title("Wheel Encoder time series")
 ax.set_xlabel("Time")
 ax.set_ylabel("Wheel Encoder readings")
+ax.legend()
+
 fig2,ax2=plt.subplots()
 ax2.plot(
    df['timestamp_seconds'].head(400),
@@ -166,24 +168,10 @@ ax4.set_xlabel("Time")
 ax4.set_ylabel("Battery Voltage readings")
 ax4.legend()
 
-#finding the outlier using InterQuartile Range
-IQR=pd.DataFrame()
-for col in sensor_columns:
-    if (col=='wheel_speed_m_s'):
-        q3=df[col].quantile(0.75)
-        q1=df[col].quantile(0.25)
-        iqr=q3-q1
-        l=q1-0.01*iqr
-        u=q3-0.01*iqr
-        IQR=faulty_dataset[(faulty_dataset[col]<u) | (faulty_dataset[col]>l)]
 
-        ax.scatter(
-            IQR['timestamp_seconds'].head(400),
-            IQR[f'{col}'].head(400),
-            color='b',
-            label='IQR Outliers'
-        )
-ax.legend()
+#finding the outlier using InterQuartile Range
+#pass
+
 
 st.subheader("Smoothing of the reading values")
 st.pyplot(fig)
@@ -202,9 +190,6 @@ ax5.imshow(correlation)
 
 st.pyplot(fig5)
 
-#I am going to detect outliers using interquartile range method
-#as the Zscore shifts towards the outliers because of the average
-#after that I will try to detect if the outliers are actually faults or
-#just a physical event by comparing the readings of multiple sensors
-#with the help of correlation
+#labeling the outliers as faults or physical events by training a linear model
+#by using the correlation between the sensor readings.
 

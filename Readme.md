@@ -25,3 +25,6 @@
 ### Seems like I need to learn about something called cusum as normal iqr or rolling iqr, both have problems to detect gradual drift, also zscore has the same problem
 
 and I can then think about classifying outliers as faults and physical events
+
+### Last day of the year: I need to use the correlation between sensors to identify and label an outlier as a fault or a physical event, and have to train a model to do that.
+Seems like the work has just started on the last day, tommorow, I will wake up and continue working again.
